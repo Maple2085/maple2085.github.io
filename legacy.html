@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="maple-theme">
+<head>
+  <meta charset="UTF-8" />
+  <title>链接不存在 - Maple2085</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maple2085 页面不存在提示。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.imsyy.top/gh/imsyy/file/font/HarmonyOS_Sans/regular.min.css" />
+  <style>
+    :root {
+      --cream: #f7f5f0;
+      --blue-0: #e8f2ff;
+      --blue-1: #c8deff;
+      --blue-2: #93bcff;
+      --blue-3: #5b9bff;
+      --blue-4: #2563eb;
+      --frost: rgba(245, 248, 255, .72);
+      --border: rgba(180, 210, 255, .45);
+      --text-1: #0f1623;
+      --text-2: #3a4a6b;
+      --text-3: #7a8fb5;
+      --shadow-sm: 0 2px 12px rgba(50, 100, 200, .08);
+      --shadow-md: 0 8px 40px rgba(50, 100, 200, .13);
+      --shadow-lg: 0 24px 80px rgba(50, 100, 200, .20);
+      --radius: 24px;
+      --font-d: 'Syne', 'HarmonyOS Sans', sans-serif;
+      --font-b: 'HarmonyOS Sans', -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-b);
+      background: var(--cream);
+      color: var(--text-1);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      *, *::before, *::after { cursor: none !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cur, #cur-r { display: none; }
+    }
+
+    #cur {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--blue-4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, background .2s;
+      mix-blend-mode: multiply;
+    }
+    #cur-r {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid rgba(37, 99, 235, .35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width .35s cubic-bezier(.23, 1, .32, 1), height .35s cubic-bezier(.23, 1, .32, 1);
+    }
+    body:has(a:hover, button:hover, .legacy-card:hover) #cur {
+      width: 18px;
+      height: 18px;
+      background: var(--blue-3);
+    }
+    body:has(a:hover, button:hover, .legacy-card:hover) #cur-r {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(91, 155, 255, .45);
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--cream);
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .5;
+      will-change: transform;
+    }
+    .o1 {
+      width: 720px;
+      height: 720px;
+      top: -200px;
+      left: -150px;
+      background: radial-gradient(circle, #bbd5ff 0%, transparent 70%);
+      animation: o1 20s ease-in-out infinite alternate;
+    }
+    .o2 {
+      width: 600px;
+      height: 600px;
+      right: -100px;
+      bottom: -120px;
+      background: radial-gradient(circle, #cde3ff 0%, transparent 70%);
+      animation: o2 26s ease-in-out infinite alternate;
+    }
+    .o3 {
+      width: 420px;
+      height: 420px;
+      top: 40%;
+      left: 50%;
+      background: radial-gradient(circle, #deeeff 0%, transparent 70%);
+      animation: o3 16s ease-in-out infinite alternate;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(140, 185, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 185, 255, .06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @keyframes o1 { to { transform: translate(90px, 70px) scale(1.12); } }
+    @keyframes o2 { to { transform: translate(-70px, -90px) scale(1.18); } }
+    @keyframes o3 { to { transform: translate(-110px, 50px) scale(.88); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 52px 24px 76px;
+      display: grid;
+      align-content: center;
+    }
+    .a { opacity: 0; animation: fadeUp .75s cubic-bezier(.22, 1, .36, 1) forwards; }
+    .a1 { animation-delay: .04s; }
+    .a2 { animation-delay: .16s; }
+
+    .legacy-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 56px);
+      background: var(--frost);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.23, 1, .32, 1), box-shadow .45s, border-color .3s;
+    }
+    .legacy-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(140, 195, 255, .2), transparent 55%);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+    .legacy-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 28px;
+      right: 28px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--blue-2), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .legacy-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(140, 195, 255, .65);
+    }
+    .legacy-card:hover::before, .legacy-card:hover::after { opacity: 1; }
+    .legacy-card > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue-3);
+    }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 16px;
+      font-family: var(--font-d);
+      font-size: clamp(38px, 7vw, 66px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      color: var(--text-1);
+      background: linear-gradient(140deg, var(--text-1) 20%, var(--blue-4) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lead {
+      max-width: 640px;
+      color: var(--text-3);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .source {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      margin: 24px 0 28px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      background: rgba(37, 99, 235, .08);
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .source code {
+      color: var(--blue-4);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 50px;
+      background: var(--blue-4);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, .3);
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s, box-shadow .3s;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: var(--blue-3);
+      box-shadow: var(--shadow-md);
+    }
+    .note-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-top: 4px;
+      color: var(--text-3);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .cancel-link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--text-3);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      box-shadow: none;
+    }
+    .cancel-link:hover {
+      color: var(--blue-4);
+    }
+    .rip {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(91, 155, 255, .22);
+      transform: scale(0);
+      animation: rip .65s linear;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes rip { to { transform: scale(4); opacity: 0; } }
+    @media (max-width: 640px) {
+      body { cursor: auto; }
+      h1 { letter-spacing: -1px; }
+      .btn { width: 100%; justify-content: center; }
+      .source { border-radius: 18px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/maple-theme.css?v=20260516-contrast" />
+</head>
+<body>
+  <div id="cur"></div>
+  <div id="cur-r"></div>
+
+  <div class="bg">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <main class="page">
+    <section class="legacy-card a a1">
+      <div class="eyebrow">404</div>
+      <h1>您访问的这个链接不存在</h1>
+      <p class="lead">这个地址没有对应的页面。可能是网址打错了，或者该页面已被删除。您可以核对下方的输入内容，或直接返回主页。</p>
+      <div class="source">
+        <i class="fa-regular fa-compass"></i>
+        <span>访问路径：</span>
+        <code id="fromPath">正在获取...</code>
+      </div>
+      <div class="actions a a2">
+        <a class="btn" href="index.html"><i class="fa-solid fa-arrow-right"></i>回到主页</a>
+      </div>
+      <p class="note-row a a2">
+        <span id="countdownText">页面将在 10 秒后自动跳转到主页。</span>
+        <button class="cancel-link" id="cancelRedirect" type="button">我想留在这，不要跳转</button>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const fromPath = decodeURIComponent(params.get('from') || location.pathname.replace(/^\/+/, '') || '404');
+    document.getElementById('fromPath').textContent = fromPath;
+
+    let seconds = 10;
+    let redirectTimer = null;
+    const countdownText = document.getElementById('countdownText');
+    const cancelRedirect = document.getElementById('cancelRedirect');
+
+    function renderCountdown() {
+      countdownText.textContent = '页面将在 ' + seconds + ' 秒后自动跳转到主页。';
+    }
+
+    function tick() {
+      renderCountdown();
+      if (seconds <= 0) {
+        location.href = 'index.html';
+        return;
+      }
+      seconds -= 1;
+    }
+
+    cancelRedirect.addEventListener('click', () => {
+      clearInterval(redirectTimer);
+      countdownText.textContent = '已取消自动跳转。';
+      cancelRedirect.hidden = true;
+    });
+
+    tick();
+    redirectTimer = setInterval(tick, 1000);
+
+    const cur = document.getElementById('cur');
+    const curR = document.getElementById('cur-r');
+    let rx = 0, ry = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => {
+      cx = e.clientX;
+      cy = e.clientY;
+      cur.style.left = cx + 'px';
+      cur.style.top = cy + 'px';
+      const xp = (e.clientX / innerWidth - .5) * 26;
+      const yp = (e.clientY / innerHeight - .5) * 26;
+      document.querySelector('.o1').style.transform = `translate(${xp * .55}px,${yp * .55}px)`;
+      document.querySelector('.o2').style.transform = `translate(${-xp * .4}px,${-yp * .4}px)`;
+      document.querySelector('.o3').style.transform = `translate(${xp * .7}px,${yp * .7}px)`;
+    });
+    (function loop() {
+      rx += (cx - rx) * .12;
+      ry += (cy - ry) * .12;
+      curR.style.left = rx + 'px';
+      curR.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+
+    document.querySelectorAll('.legacy-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.transform = `perspective(1000px) rotateX(${((y - r.height / 2) / r.height) * -4}deg) rotateY(${((x - r.width / 2) / r.width) * 4}deg)`;
+        card.style.setProperty('--mx', (x / r.width * 100) + '%');
+        card.style.setProperty('--my', (y / r.height * 100) + '%');
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      card.addEventListener('mousedown', e => {
+        const r = card.getBoundingClientRect();
+        const rip = document.createElement('span');
+        const s = Math.max(r.width, r.height);
+        rip.className = 'rip';
+        rip.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+        card.appendChild(rip);
+        setTimeout(() => rip.remove(), 700);
+      });
+    });
+  </script>
+</body>
+</html>

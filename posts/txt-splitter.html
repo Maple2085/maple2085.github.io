@@ -51,23 +51,32 @@
         </div>
       </header>
       <div class="prose">
-        <p><strong>Txt Splitter</strong> 是一个纯前端文本分割工具，用来把长文本、大文件或需要分段阅读的内容拆成更容易处理的小片段。它适合小说、日志、备忘录、导入限制较严格的阅读设备和其他需要分块的场景。</p>
+        <p><strong>Txt Splitter</strong> 是一个<strong>纯本地</strong>的 <code>.txt</code> 文本分割工具，整个过程都在浏览器里完成，文件<strong>不会上传</strong>到任何服务器。它适合把长篇小说、运行日志、聊天记录等大文本拆成更小的片段，方便逐段阅读，或导入对单文件大小有限制的阅读器与设备。</p>
         <h2>能做什么</h2>
         <ul>
-          <li>按份数拆分：输入想要的份数，工具自动计算每段大小。</li>
-          <li>按大小拆分：控制每个片段的大致体积，适合有文件大小限制的设备。</li>
-          <li>按章节或规则拆分：尽量保留阅读结构，减少把句子硬切开的情况。</li>
-          <li>本地处理：文本在浏览器中完成处理，适合处理不想上传的内容。</li>
+          <li><strong>按份数分割</strong>：输入想要的份数（1–5000），工具自动计算每段大小并均匀切分。</li>
+          <li><strong>按大小分割</strong>：指定每份文件的最大体积（MB，最小 0.01 MB），自动算出需要的份数。</li>
+          <li><strong>智能换行对齐</strong>：在切分点附近寻找换行符落刀，尽量避免把一行内容从中间截断。</li>
+          <li><strong>实时预估</strong>：上传文件并调整参数时，即时显示预计份数与每份大小。</li>
+          <li><strong>纯本地处理</strong>：所有读取与分割都在浏览器内完成，适合处理不想上传的隐私内容。</li>
         </ul>
         <h2>使用方式</h2>
         <ol>
           <li>打开在线工具页面。</li>
-          <li>选择或粘贴需要分割的文本。</li>
-          <li>选择分割方式，设置份数、大小或规则。</li>
-          <li>预览结果，确认后下载分割后的文本。</li>
+          <li>拖拽或点击上传一个 <code>.txt</code> 文本文件。</li>
+          <li>选择「按份数」或「按大小」模式，并填写对应参数。</li>
+          <li>点击「立即开始分割」，查看带进度的处理过程。</li>
+          <li>在结果列表中预览片段、复制文件名、单独下载，或一键打包为 ZIP 下载全部。</li>
         </ol>
+        <h2>贴心细节</h2>
+        <ul>
+          <li>每个片段都可<strong>单独下载</strong>，也可<strong>打包成 ZIP</strong> 一次取走全部。</li>
+          <li>支持<strong>内容预览</strong>（前 1000 字符）与<strong>一键复制文件名</strong>。</li>
+          <li>带进度条、骨架屏与 Toast 提示，处理过程一目了然。</li>
+          <li>注重<strong>无障碍访问</strong>：完整键盘操作、焦点管理，并尊重「减少动画」系统偏好。</li>
+        </ul>
         <h2>近期维护</h2>
-        <p>当前仓库已处理移动端文件读取失败导致进度卡住的问题：读取片段改为带超时保护的方式，并在失败时恢复按钮和进度状态，避免停在“正在分析文件”。</p>
+        <p>已修复移动端文件读取失败导致进度卡死的问题：片段读取改为带超时保护的方式，失败时会自动恢复按钮与进度状态，不再停留在「正在分析文件」。当前版本为 <code>v2.2.1</code>。</p>
         <div class="links">
           <a class="btn" href="https://maple2085.saop.cc/txt-splitter/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-rocket"></i> 立即使用</a>
           <a class="btn secondary" href="https://txt-splitter.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> 备用入口</a>

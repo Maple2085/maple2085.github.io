@@ -42,7 +42,7 @@
     .prose{font-size:16px;line-height:1.82;color:var(--text-2)}
     .prose p,.prose ol,.prose ul{margin-bottom:1.4em}.prose ol,.prose ul{padding-left:22px}.prose li{margin-bottom:.55em}
     .prose h2{font-family:var(--font-d);font-size:27px;margin:1.7em 0 .75em;letter-spacing:-.5px;color:var(--text-1)}
-    .prose a{color:var(--blue-4);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(37,99,235,.25)}
+    .prose a{color:var(--blue-4);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(37,99,235,.25);overflow-wrap:anywhere}
     .prose code{font-family:var(--font-m);font-size:.92em;background:rgba(37,99,235,.08);color:var(--blue-4);padding:2px 6px;border-radius:7px}
     .note{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;margin:24px 0;padding:18px;border-radius:18px;background:var(--frost2);border:1px solid var(--border)}
     .note i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(37,99,235,.1);color:var(--blue-4)}
@@ -69,26 +69,33 @@
         </div>
       </header>
       <div class="prose">
-        <p><strong>Xiaomi Notes Exporter</strong> 用于把小米云服务里的笔记批量导出为本地离线 HTML。脚本在浏览器里运行，数据处理发生在本地，不需要把笔记上传到第三方服务。</p>
+        <p><strong>Xiaomi Notes Exporter</strong> 是独立仓库 <a href="https://github.com/Maple2085/XiaomiNotes" target="_blank" rel="noopener noreferrer">Maple2085/XiaomiNotes</a> 维护的控制台脚本，用于把小米云服务里的笔记批量导出为现代化、本地离线 HTML 归档。脚本在浏览器里运行，数据处理发生在本地，不需要把笔记上传到第三方服务。</p>
         <div class="note">
           <i class="fa-solid fa-circle-info"></i>
-          <p>原先主页里的 <code>XiaomiNotes.html</code> 与 <code>XiaomiNotes.md</code> 已废弃。教程和源码现在统一迁移到独立仓库 <a href="https://github.com/Maple2085/XiaomiNotes" target="_blank" rel="noopener noreferrer">Maple2085/XiaomiNotes</a>。</p>
+          <p>这篇文章只保留操作说明和入口链接；完整教程、源码与后续更新以独立仓库 <a href="https://github.com/Maple2085/XiaomiNotes" target="_blank" rel="noopener noreferrer">Maple2085/XiaomiNotes</a> 当前主线为准。</p>
         </div>
+        <h2>当前能力</h2>
+        <ul>
+          <li>分页扫描并下载小米云笔记详情，带智能延时，减少请求过密带来的风险。</li>
+          <li>执行过程中可通过页面上的“停止并保存”按钮提前打包已获取的笔记。</li>
+          <li>导出的 HTML 自带暗黑模式、全文实时搜索、字数统计和一键复制，手机、平板、电脑都能离线浏览。</li>
+          <li>尽量保留图文混排、换行和加粗文字等笔记基础格式。</li>
+        </ul>
         <h2>使用步骤</h2>
         <ol>
           <li>用电脑浏览器打开 <a href="https://i.mi.com/note/h5" target="_blank" rel="noopener noreferrer">小米云服务笔记页面</a>，并登录自己的小米账号。</li>
           <li>按 <code>F12</code> 或右键选择“检查”，进入开发者工具并切换到 Console 控制台。</li>
-          <li>打开源码文件 <code>xiaomi-notes-exporter.js</code>，复制完整代码。</li>
+          <li>在独立仓库或 Raw 页面打开 <code>xiaomi-notes-exporter.js</code>，复制完整代码。</li>
           <li>把代码粘贴到小米云服务页面的控制台里执行，等待脚本自动生成并下载 HTML 归档。</li>
         </ol>
         <h2>适合谁用</h2>
         <ul>
           <li>需要把小米笔记迁移到其他手机生态的人。</li>
           <li>想长期备份笔记，并希望离线也能浏览的人。</li>
-          <li>希望保留基础排版、搜索和本地查看体验的人。</li>
+          <li>希望保留基础格式，并获得搜索、统计和本地查看体验的人。</li>
         </ul>
         <h2>安全提醒</h2>
-        <p>只在小米云服务官网页面执行脚本。不要在陌生网站粘贴执行任何控制台代码；如果担心安全，可以先阅读 raw 源码确认脚本行为。</p>
+        <p>只在小米云服务官网页面执行脚本。不要在陌生网站粘贴执行任何控制台代码；如果担心安全，可以先阅读 Raw 源码确认脚本行为，并尽量在私人电脑上操作。</p>
         <div class="links">
           <a class="btn" href="https://github.com/Maple2085/XiaomiNotes" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> 查看仓库教程</a>
           <a class="btn" href="https://maple2085.saop.cc/XiaomiNotes" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> 打开 Web 教程</a>

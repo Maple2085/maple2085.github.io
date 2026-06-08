@@ -5,15 +5,15 @@
     "cover": "covers/example.jpg",
     "summary": "这里是帖子的简短摘要，介绍一下这篇文章的大致内容，让读者快速了解。",
     "tags": ["教程", "工具"],
-    "date": "2025-05-01"
+    "date": "2026-05-01"
   },
   {
     "id": "xiaomi-notes",
     "title": "小米笔记导出教程",
     "cover": "covers/xiaomi.jpg",
-    "summary": "详细介绍如何将小米笔记的内容导出为通用格式，方便迁移和备份。",
+    "summary": "介绍如何使用 Xiaomi Notes Exporter 将小米云笔记导出为本地离线 HTML，方便迁移、备份和长期查看。",
     "tags": ["教程", "小米"],
-    "date": "2025-04-20"
+    "date": "2026-04-20"
   },
   {
     "id": "txt-splitter",
@@ -21,6 +21,6 @@
     "cover": "covers/txt.jpg",
     "summary": "一个用于将长文本按需分割的小工具，支持多种分割方式，开源免费。",
     "tags": ["工具", "开源"],
-    "date": "2025-03-15"
+    "date": "2026-03-15"
   }
 ]
