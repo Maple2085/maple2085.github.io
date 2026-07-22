@@ -121,7 +121,7 @@
       </header>
 
       <div class="prose">
-        <p><strong>Xiaomi Notes Exporter</strong> 是独立仓库 <strong>Maple2085/XiaomiNotes</strong> 维护的零安装控制台脚本，用于一键导出小米云笔记并生成现代化、本地离线 HTML 归档。脚本在浏览器里执行，数据处理均在本地完成，无需上传到第三方服务。</p>
+        <p><strong>miNotes</strong> 是一个小米云笔记导出工具，支持控制台脚本、Tampermonkey 用户脚本和 Chromium 扩展。它可以把笔记批量导出为自包含 HTML 或 Word 兼容的 <code>.doc</code> 文件，图片和富文本会尽量保留，数据处理在本地完成。</p>
 
         <h2>功能特性</h2>
         <ol>
@@ -133,20 +133,20 @@
         <h2>使用指南</h2>
         <p>只需一个现代浏览器，不需要安装服务端软件，在小米云服务页面的控制台执行即可：</p>
         <ol>
-          <li>用电脑浏览器打开小米云服务笔记页面 <strong>i.mi.com/note/h5</strong> 并登录。</li>
+          <li>用电脑浏览器打开小米云服务笔记页面 <strong>i.mi.com/note</strong> 并登录。</li>
           <li>按下 F12 键或右键点击页面选择“检查”，切换到 Console 控制台。</li>
-          <li>打开独立仓库中的 <strong>xiaomi-notes-exporter.js</strong>，复制完整源码。</li>
-          <li>把源码粘贴到控制台并按下回车，等待脚本自动生成并下载 HTML 归档。</li>
+          <li>打开 <strong>Maple2085/miNotes</strong> 仓库中的 <strong>xiaomi-notes-console.js</strong>，复制完整源码。</li>
+          <li>把源码粘贴到控制台并按下回车，选择 HTML 或 Word 格式后开始导出。</li>
         </ol>
 
-        <h2>获取代码</h2>
-        <p>源码和教程现在统一维护在独立项目 <strong>Maple2085/XiaomiNotes</strong>。如果只想执行脚本，可以直接打开 Raw 源码页面，全选复制 <strong>xiaomi-notes-exporter.js</strong> 的完整内容。</p>
+        <h2>其他使用方式</h2>
+        <p>需要重复使用时，可以安装仓库中的 Tampermonkey 用户脚本，或在 Chrome、Edge 的扩展页面加载 <strong>extension</strong> 目录。修改核心逻辑后，在项目目录执行 <code>node build-variants.js</code> 即可重新生成其他入口。</p>
 
         <div class="btn-group">
-          <a href="https://github.com/Maple2085/XiaomiNotes" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <a href="https://github.com/Maple2085/miNotes" target="_blank" rel="noopener noreferrer" class="btn-primary">
             <i class="fa-brands fa-github"></i> 查看仓库教程
           </a>
-          <a href="https://raw.githubusercontent.com/Maple2085/XiaomiNotes/refs/heads/main/xiaomi-notes-exporter.js" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <a href="https://raw.githubusercontent.com/Maple2085/miNotes/main/xiaomi-notes-console.js" target="_blank" rel="noopener noreferrer" class="btn-primary">
             <i class="fa-solid fa-file-code"></i> 打开 Raw 源码
           </a>
           <a href="https://www.bilibili.com/video/BV1hacMztEqy/" target="_blank" rel="noopener noreferrer" class="btn-primary">

@@ -4,7 +4,7 @@
     "title": "Xiaomi Notes Exporter",
     "tags": ["JavaScript", "爬虫", "前端工具"],
     "date": "2025-10",
-    "summary": "独立仓库维护的零安装控制台脚本，一键导出小米云笔记并生成带搜索、暗黑模式和字数统计的本地离线 HTML 归档。",
+    "summary": "miNotes 是小米云笔记导出工具，支持控制台、Tampermonkey 和 Chromium 扩展，可生成自包含 HTML 或 Word .doc 归档。",
     "cover": "covers/xiaominotes.jpg" 
   },
   {

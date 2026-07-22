@@ -11,7 +11,7 @@
     "id": "xiaomi-notes",
     "title": "小米笔记导出教程",
     "cover": "covers/xiaomi.jpg",
-    "summary": "介绍如何使用 Xiaomi Notes Exporter 将小米云笔记导出为本地离线 HTML，方便迁移、备份和长期查看。",
+    "summary": "介绍如何使用 miNotes 将小米云笔记导出为本地 HTML 或 Word 归档，方便迁移、备份和长期查看。",
     "tags": ["教程", "小米"],
     "date": "2026-04-20"
   },

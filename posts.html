@@ -141,16 +141,22 @@
       entries.forEach(en=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('visible'),+(en.target.dataset.delay||0));obs.unobserve(en.target);}});
     },{threshold:.1});
     let allPosts=[],activeTag='全部';
+    const fallbackPosts=[
+      {id:'example',title:'这是一篇示例帖子',cover:'covers/example.jpg',summary:'这里是帖子的简短摘要，介绍一下这篇文章的大致内容，让读者快速了解。',tags:['教程','工具'],date:'2026-05-01'},
+      {id:'xiaomi-notes',title:'小米笔记导出教程',cover:'covers/xiaomi.jpg',summary:'介绍如何使用 miNotes 将小米云笔记导出为本地 HTML 或 Word 归档，方便迁移、备份和长期查看。',tags:['教程','小米'],date:'2026-04-20'},
+      {id:'txt-splitter',title:'文本分割工具介绍',cover:'covers/txt.jpg',summary:'一个用于将长文本按需分割的小工具，支持多种分割方式，开源免费。',tags:['工具','开源'],date:'2026-03-15'}
+    ];
     async function loadPosts(){
       const grid=document.getElementById('postsGrid');
       try{
         const res=await fetch('posts/posts.json');
         if(!res.ok)throw new Error();
         allPosts=await res.json();
-        buildFilterBar();renderPosts(allPosts);
       }catch(e){
-        grid.innerHTML=`<div class="load-err"><i class="fa-regular fa-folder-open"></i><div style="font-family:var(--font-d);font-size:18px;font-weight:600;color:var(--text-2);margin-bottom:6px">暂无内容</div><div style="font-size:13px">请确保 posts/posts.json 存在且格式正确</div></div>`;
+        // file:// 页面通常禁止 fetch 本地 JSON，使用内置索引保证直接打开也能浏览。
+        allPosts=fallbackPosts;
       }
+      buildFilterBar();renderPosts(allPosts);
     }
     function buildFilterBar(){
       const bar=document.getElementById('filterBar');
