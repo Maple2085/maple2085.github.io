@@ -1,26 +1,35 @@
 [
   {
     "id": "example",
-    "title": "这是一篇示例帖子",
-    "cover": "covers/example.jpg",
-    "summary": "这里是帖子的简短摘要，介绍一下这篇文章的大致内容，让读者快速了解。",
-    "tags": ["教程", "工具"],
+    "title": "发帖完全指南：如何写出一篇完美的文章",
+    "cover": "",
+    "summary": "从新建 HTML 文件、填写索引，到排版代码、图片与引用。",
+    "tags": [
+      "教程",
+      "网站开发"
+    ],
     "date": "2026-05-01"
   },
   {
     "id": "xiaomi-notes",
     "title": "小米笔记导出教程",
-    "cover": "covers/xiaomi.jpg",
+    "cover": "",
     "summary": "介绍如何使用 miNotes 将小米云笔记导出为本地 HTML 或 Word 归档，方便迁移、备份和长期查看。",
-    "tags": ["教程", "小米"],
+    "tags": [
+      "教程",
+      "小米"
+    ],
     "date": "2026-04-20"
   },
   {
     "id": "txt-splitter",
     "title": "文本分割工具介绍",
-    "cover": "covers/txt.jpg",
+    "cover": "",
     "summary": "一个用于将长文本按需分割的小工具，支持多种分割方式，开源免费。",
-    "tags": ["工具", "开源"],
+    "tags": [
+      "工具",
+      "开源"
+    ],
     "date": "2026-03-15"
   }
 ]

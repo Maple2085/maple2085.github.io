@@ -1,717 +1,443 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
-<head>
-  <meta charset="UTF-8" />
-  <title>Maple2085</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Maple2085 的个人主页 — 技术小白 · AI指令工具人" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://cdn.imsyy.top/gh/imsyy/file/font/HarmonyOS_Sans/regular.min.css" />
-  <style>
-    :root {
-      --cream: #f7f5f0;
-      --blue-0: #e8f2ff;
-      --blue-1: #c8deff;
-      --blue-2: #93bcff;
-      --blue-3: #5b9bff;
-      --blue-4: #2563eb;
-      --frost: rgba(245, 248, 255, 0.72);
-      --border: rgba(180, 210, 255, 0.45);
-      --text-1: #0f1623;
-      --text-2: #3a4a6b;
-      --text-3: #7a8fb5;
-      --shadow-sm: 0 2px 12px rgba(50, 100, 200, 0.08);
-      --shadow-md: 0 8px 40px rgba(50, 100, 200, 0.13);
-      --shadow-lg: 0 24px 80px rgba(50, 100, 200, 0.20);
-      --radius: 24px;
-      --font-d: 'Syne', 'HarmonyOS Sans', sans-serif;
-      --font-b: 'HarmonyOS Sans', -apple-system, sans-serif;
-    }
-
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth
-    }
-
-    body {
-      font-family: var(--font-b);
-      background: var(--cream);
-      color: var(--text-1);
-      min-height: 100vh;
-      overflow-x: hidden;
-      cursor: none
-    }
-
-    /* ── Cursor ── */
-    #cur {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      background: var(--blue-4);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width .2s, height .2s, background .2s;
-      mix-blend-mode: multiply
-    }
-
-    #cur-r {
-      position: fixed;
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid rgba(37, 99, 235, .35);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: width .35s cubic-bezier(.23, 1, .32, 1), height .35s cubic-bezier(.23, 1, .32, 1)
-    }
-
-    body:has(.card:hover) #cur {
-      width: 18px;
-      height: 18px;
-      background: var(--blue-3)
-    }
-
-    body:has(.card:hover) #cur-r {
-      width: 52px;
-      height: 52px;
-      border-color: rgba(91, 155, 255, .45)
-    }
-
-    /* 桌面端彻底隐藏原生鼠标 */
-    @media (hover: hover) and (pointer: fine) {
-
-      *,
-      *::before,
-      *::after {
-        cursor: none !important;
-      }
-    }
-
-    /* 移动端关闭自定义鼠标 */
-    @media (hover: none),
-    (pointer: coarse) {
-
-      #cur,
-      #cur-r {
-        display: none;
-      }
-    }
-
-    /* ── Background ── */
-    .bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: var(--cream);
-      overflow: hidden
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .5;
-      will-change: transform
-    }
-
-    .o1 {
-      width: 720px;
-      height: 720px;
-      background: radial-gradient(circle, #bbd5ff 0%, transparent 70%);
-      top: -200px;
-      left: -150px;
-      animation: o1 20s ease-in-out infinite alternate
-    }
-
-    .o2 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, #cde3ff 0%, transparent 70%);
-      bottom: -120px;
-      right: -100px;
-      animation: o2 26s ease-in-out infinite alternate
-    }
-
-    .o3 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, #deeeff 0%, transparent 70%);
-      top: 40%;
-      left: 50%;
-      animation: o3 16s ease-in-out infinite alternate
-    }
-
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(140, 185, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 185, 255, .06) 1px, transparent 1px);
-      background-size: 64px 64px
-    }
-
-    @keyframes o1 {
-      to {
-        transform: translate(90px, 70px) scale(1.12)
-      }
-    }
-
-    @keyframes o2 {
-      to {
-        transform: translate(-70px, -90px) scale(1.18)
-      }
-    }
-
-    @keyframes o3 {
-      to {
-        transform: translate(-110px, 50px) scale(.88)
-      }
-    }
-
-    /* ── Layout ── */
-    .page {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 64px 24px;
-      gap: 36px
-    }
-
-    /* ── Entrance ── */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
-        filter: blur(8px)
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0)
-      }
-    }
-
-    .a {
-      opacity: 0;
-      animation: fadeUp .75s cubic-bezier(.22, 1, .36, 1) forwards
-    }
-
-    .a1 {
-      animation-delay: .05s
-    }
-
-    .a2 {
-      animation-delay: .18s
-    }
-
-    .a3 {
-      animation-delay: .32s
-    }
-
-    .a4 {
-      animation-delay: .46s
-    }
-
-    .a5 {
-      animation-delay: .60s
-    }
-
-    /* ── Hero ── */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      text-align: center
-    }
-
-    /* Avatar */
-    .av-wrap {
-      position: relative;
-      width: 126px;
-      height: 126px
-    }
-
-    .av-ring {
-      position: absolute;
-      inset: -7px;
-      border-radius: 50%;
-      background: conic-gradient(var(--blue-3) 0deg, var(--blue-1) 90deg, #f0f4ff 180deg, var(--blue-2) 270deg, var(--blue-3) 360deg);
-      animation: spin 5s linear infinite;
-      filter: blur(1px)
-    }
-
-    .av-ring2 {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: var(--cream)
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
-
-    .av-p1 {
-      position: absolute;
-      inset: -16px;
-      border-radius: 50%;
-      border: 1px solid rgba(91, 155, 255, .28);
-      animation: pulse 3.2s ease-in-out infinite
-    }
-
-    .av-p2 {
-      position: absolute;
-      inset: -28px;
-      border-radius: 50%;
-      border: 1px solid rgba(91, 155, 255, .13);
-      animation: pulse 3.2s ease-in-out infinite .55s
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1)
-      }
-
-      50% {
-        opacity: .35;
-        transform: scale(1.05)
-      }
-    }
-
-    .av-img {
-      position: relative;
-      z-index: 1;
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block
-    }
-
-    .av-fb {
-      position: relative;
-      z-index: 1;
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 52px;
-      color: white
-    }
-
-    /* Name */
-    .name {
-      font-family: var(--font-d);
-      font-size: clamp(40px, 8vw, 72px);
-      font-weight: 800;
-      letter-spacing: -2.5px;
-      line-height: 1;
-      background: linear-gradient(140deg, var(--text-1) 20%, var(--blue-4) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text
-    }
-
-    /* Bio */
-    .bio {
-      font-size: 15px;
-      color: var(--text-3);
-      letter-spacing: .6px;
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    .bio::before,
-    .bio::after {
-      content: '';
-      display: block;
-      width: 36px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue-2))
-    }
-
-    .bio::after {
-      background: linear-gradient(90deg, var(--blue-2), transparent)
-    }
-
-    .blink {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--blue-3);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink .9s step-end infinite
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: 0
-      }
-    }
-
-    /* Social */
-    .social {
-      display: flex;
-      gap: 12px
-    }
-
-    .sb {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--frost);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-2);
-      font-size: 19px;
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s, box-shadow .3s, color .3s
-    }
-
-    .sb:hover {
-      transform: translateY(-7px) scale(1.1);
-      background: white;
-      box-shadow: var(--shadow-md);
-      color: var(--blue-4)
-    }
-
-    /* ── Cards ── */
-    .cards {
-      display: flex;
-      gap: 20px;
-      width: 100%;
-      max-width: 680px
-    }
-
-    .card {
-      flex: 1;
-      background: var(--frost);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-      padding: 34px 28px;
-      text-decoration: none;
-      color: var(--text-1);
-      cursor: none;
-      position: relative;
-      overflow: hidden;
-      transition: transform .45s cubic-bezier(.23, 1, .32, 1), box-shadow .45s, border-color .3s;
-      transform-style: preserve-3d;
-      will-change: transform
-    }
-
-    /* shine */
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(140, 195, 255, .2), transparent 55%);
-      opacity: 0;
-      transition: opacity .3s;
-      pointer-events: none;
-      border-radius: inherit
-    }
-
-    .card:hover::before {
-      opacity: 1
-    }
-
-    /* top line */
-    .card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 28px;
-      right: 28px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--blue-2), transparent);
-      opacity: 0;
-      transition: opacity .3s
-    }
-
-    .card:hover::after {
-      opacity: 1
-    }
-
-    .card:hover {
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(140, 195, 255, .65)
-    }
-
-    .card-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 17px;
-      background: linear-gradient(135deg, var(--blue-1), var(--blue-0));
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      color: var(--blue-4);
-      margin-bottom: 22px;
-      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, .12)
-    }
-
-    .card:hover .card-icon {
-      transform: scale(1.14) rotate(-5deg);
-      box-shadow: 0 8px 28px rgba(37, 99, 235, .22)
-    }
-
-    .card-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--blue-3);
-      margin-bottom: 7px
-    }
-
-    .card-title {
-      font-family: var(--font-d);
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.15;
-      margin-bottom: 11px
-    }
-
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-3);
-      line-height: 1.7;
-      margin-bottom: 26px
-    }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--blue-4);
-      letter-spacing: .3px;
-      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
-      transform-origin: left center
-    }
-
-    .card-cta i {
-      font-size: 11px;
-      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1)
-    }
-
-    .card:hover .card-cta i {
-      transform: translateX(6px)
-    }
-
-    .card:hover .card-cta {
-      transform: scale(1.14)
-    }
-
-    /* Ripple */
-    .rip {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(91, 155, 255, .22);
-      transform: scale(0);
-      animation: rip .65s linear;
-      pointer-events: none
-    }
-
-    @keyframes rip {
-      to {
-        transform: scale(4);
-        opacity: 0
-      }
-    }
-
-    /* ── Footer ── */
-    .ft {
-      font-size: 12px;
-      color: var(--text-3);
-      letter-spacing: .5px;
-      opacity: .65
-    }
-
-    /* ── Responsive ── */
-    @media(max-width:600px) {
-      .cards {
-        flex-direction: column;
-        max-width: 100%
-      }
-
-      .card {
-        padding: 28px 22px
-      }
-
-      .name {
-        letter-spacing: -1.5px
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div id="cur"></div>
-  <div id="cur-r"></div>
-
-  <div class="bg">
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
-    <div class="orb o3"></div>
-    <div class="bg-grid"></div>
-  </div>
-
-  <div class="page">
-    <section class="hero">
-      <div class="av-wrap a a1">
-        <div class="av-p2"></div>
-        <div class="av-p1"></div>
-        <div class="av-ring"></div>
-        <div class="av-ring2"></div>
-        <img class="av-img" src="./img/logo.jpg" alt="Maple2085 头像" loading="eager" decoding="async"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="av-fb" style="display:none"><i class="fa-solid fa-user"></i></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101713" />
+    <meta
+      name="description"
+      content="Maple2085 的个人作品集。高中生，技术小白，AI 指令工具人。把好奇心一点点写成能用的东西。"
+    />
+    <title>Maple2085® — STILL BECOMING</title>
+    <link rel="icon" href="./img/logo.jpg" type="image/jpeg" />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./assets/afterglow.css" />
+    <script src="./assets/afterglow.js" defer></script>
+  </head>
+  <body class="home-page">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="pointer-aura" aria-hidden="true"></div>
+    <header class="site-nav" id="top">
+      <a class="brand" href="./index.html" aria-label="Maple2085 首页"
+        ><span class="brand-mark">M</span
+        ><span class="brand-name"
+          >MAPLE<span class="brand-registered">®</span></span
+        ></a
+      >
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link is-current" href="./index.html">首页</a
+        ><a class="nav-link" href="./posts.html">随笔</a
+        ><a class="nav-link" href="./programs.html">作品</a>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-status"><i></i> OPEN TO CURIOSITY</span
+        ><a
+          class="nav-contact"
+          href="https://github.com/Maple2085"
+          target="_blank"
+          rel="noopener noreferrer"
+          >SAY HELLO <span>↗</span></a
+        >
       </div>
-
-      <h1 class="name a a2">Maple2085</h1>
-
-      <p class="bio a a2">
-        <span id="typed"></span><span class="blink"></span>
-      </p>
-
-      <div class="social a a3">
-        <a href="https://github.com/Maple2085" target="_blank" rel="noopener noreferrer" class="sb" aria-label="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        <a href="https://twitter.com/NLQFgzs" target="_blank" rel="noopener noreferrer" class="sb"
-          aria-label="Twitter / X">
-          <i class="fa-brands fa-x-twitter"></i>
-        </a>
-        <a href="https://b23.tv/vhu1ny9" target="_blank" rel="noopener noreferrer" class="sb" aria-label="Bilibili">
-          <i class="fa-brands fa-bilibili"></i>
-        </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <div class="scroll-meter" aria-hidden="true"><span></span></div>
+    <main class="site-main" id="story">
+      <svg
+        class="story-thread"
+        viewBox="0 0 100 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          class="thread-shadow"
+          pathLength="1"
+          d="M85 0 C96 34 95 67 75 92 S28 133 33 172 C38 212 88 206 85 252 S38 294 49 331 C59 367 87 381 68 415 S22 455 34 493 C46 530 81 521 75 567 S27 602 39 644 C52 685 88 680 70 724 S29 770 43 803 C58 838 84 849 64 879 S29 933 52 1000"
+        />
+        <path
+          class="thread-progress"
+          pathLength="1"
+          d="M85 0 C96 34 95 67 75 92 S28 133 33 172 C38 212 88 206 85 252 S38 294 49 331 C59 367 87 381 68 415 S22 455 34 493 C46 530 81 521 75 567 S27 602 39 644 C52 685 88 680 70 724 S29 770 43 803 C58 838 84 849 64 879 S29 933 52 1000"
+        />
+        <circle class="thread-bead" cx="85" cy="0" r="0.45" />
+      </svg>
+      <section class="hero section-shell" aria-labelledby="hero-title">
+        <div class="hero-index mono">
+          <span>PERSONAL WEBSITE</span><span>VOL. 01 / 2026</span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-mark">✳</span> A WORK IN PROGRESS
+            <span class="eyebrow-rule"></span> NOT A FINISHED PRODUCT
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-hi reveal">你好，<em>我叫</em></span
+            ><span class="hero-name reveal"
+              >MAPLE<span class="lime-dot">.</span></span
+            ><span class="hero-number reveal">20<span>85</span></span>
+          </h1>
+          <div class="hero-bottom reveal">
+            <p class="hero-desc">
+              高中生，技术小白，AI 指令工具人。<br />还没想好终点，先把眼前有趣的东西做出来。
+            </p>
+            <a class="hero-cta" href="#signal"
+              ><span class="cta-icon">↓</span
+              ><span>向下，看看我在折腾什么</span></a
+            >
+          </div>
+        </div>
+        <div class="hero-object" aria-label="抽象动态枫叶图形">
+          <div class="object-grid"></div>
+          <div class="object-glow"></div>
+          <div class="radar radar-one"></div>
+          <div class="radar radar-two"></div>
+          <div class="radar radar-three"></div>
+          <div class="object-core" data-tilt>
+            <div class="core-border"></div>
+            <div class="core-inner">
+              <span class="core-overline mono">CURIOSITY / 001</span>
+              <svg
+                class="core-leaf"
+                viewBox="0 0 220 240"
+                role="img"
+                aria-label="Maple 抽象枫叶标记"
+              >
+                <defs>
+                  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#efffb0" />
+                    <stop offset=".46" stop-color="#c8f169" />
+                    <stop offset="1" stop-color="#72b044" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="m110 12 17 40 22-19-6 50 35-31-3 24 34-8-16 34 13 3-45 25 13 15-43-5-17 78-7 5-7-83-47 11 11-18-38-26 15-5L39 65l33 13-2-24 31 34-11-48 18 12Z"
+                  fill="url(#leaf)"
+                />
+                <path
+                  d="m110 53 1 158m0-88-49-42m49 44 52-43m-52 44-35 49m35-48 38 45"
+                  fill="none"
+                  stroke="#233322"
+                  stroke-opacity=".76"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="core-word">STILL<br /><b>BECOMING</b></span
+              ><span class="core-coordinate mono">31°14′ N · 121°28′ E</span>
+            </div>
+          </div>
+          <span class="object-tag tag-a mono">FIG 01 — GROWTH</span
+          ><span class="object-tag tag-b mono">NO. 2085</span
+          ><span class="orbit-label mono">LEARNING<br />IN PUBLIC ↗</span
+          ><span class="float-cross cross-a">+</span
+          ><span class="float-cross cross-b">✳</span
+          ><span class="orbit-spark"></span>
+        </div>
+        <div class="hero-foot mono">
+          <span><i></i> STATUS: CURRENTLY LEARNING</span
+          ><span>SCROLL TO CONTINUE <b>↓</b></span>
+        </div>
+        <div class="hero-side mono">
+          MADE OF CURIOSITY · BUILT ONE STEP AT A TIME
+        </div>
+      </section>
+      <section
+        class="signal section-shell"
+        id="signal"
+        aria-labelledby="signal-title"
+      >
+        <div class="section-stamp mono reveal">
+          <span>01</span><span>THE SIGNAL</span><span>↓</span>
+        </div>
+        <div class="signal-layout">
+          <p class="signal-aside mono reveal">
+            NOT A TECH GURU.<br />NOT TRYING TO BE.<br /><span
+              >JUST MAKING THINGS.</span
+            >
+          </p>
+          <h2 class="signal-title reveal" id="signal-title">
+            好奇心<br />不该只停留在<span class="outline-word">想法</span
+            >里<span class="signal-period">.</span>
+          </h2>
+          <div class="signal-caption reveal">
+            <span class="caption-line"></span>
+            <p>
+              一个小工具，一篇教程，或者一个没那么完美的新尝试。<br />重要的是：脑子里闪过的念头，最后真的动手了。
+            </p>
+            <span class="mono caption-index">THINK → MAKE → LEARN</span>
+          </div>
+        </div>
+        <div class="signal-coordinates mono" aria-hidden="true">
+          IDEA / 001　　INTO SOMETHING REAL
+        </div>
+      </section>
+      <section
+        class="work section-shell"
+        id="work"
+        aria-labelledby="work-title"
+      >
+        <div class="section-stamp mono reveal">
+          <span>02</span><span>THINGS I MADE</span><span>↘</span>
+        </div>
+        <div class="work-heading reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-mark">✳</span> SMALL TOOLS, REAL PROBLEMS
+          </p>
+          <h2 class="section-title" id="work-title">
+            不只是写写。<br /><span>真的做出来。</span>
+          </h2>
+          <p class="section-copy">
+            从自己遇到的小麻烦出发。工具谈不上改变世界，但至少先把一个具体的问题变简单。
+          </p>
+        </div>
+        <div class="project-list">
+          <article class="project project-main reveal" data-tilt>
+            <div class="project-visual visual-notes">
+              <div class="visual-lines"></div>
+              <span class="visual-index mono">TOOL_01 / ARCHIVE</span>
+              <div class="notes-mark"><span>mi</span><i></i></div>
+              <span class="visual-orbit"></span
+              ><span class="visual-cross">✳</span
+              ><span class="visual-foot mono">KEEP WHAT MATTERS.</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta mono">
+                <span>JAVASCRIPT / TOOL</span><span>2025—26</span>
+              </div>
+              <h3>miNotes<span class="project-arrow">↗</span></h3>
+              <p>
+                把小米云笔记导出为可离线保存的 HTML 或 Word
+                归档。图文、格式和搜索，一起带走。
+              </p>
+              <div class="project-actions">
+                <a href="./programs/xiaominotes.html">项目详情 <span>↗</span></a
+                ><a href="./posts/xiaomi-notes.html">导出教程 <span>↗</span></a
+                ><a
+                  href="https://github.com/Maple2085/miNotes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub <span>↗</span></a
+                >
+              </div>
+            </div>
+            <span class="project-index mono">01</span>
+          </article>
+          <article class="project project-side reveal" data-tilt>
+            <div class="project-visual visual-split">
+              <div class="split-ruler mono">A / B / C / D / E / F</div>
+              <div class="split-glyph"><span>Aa</span><i>↗</i></div>
+              <span class="split-cut cut-one"></span
+              ><span class="split-cut cut-two"></span
+              ><span class="visual-index mono">TOOL_02 / TEXT</span
+              ><span class="visual-foot mono">MAKE ROOM FOR MORE.</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta mono">
+                <span>VUE / BROWSER TOOL</span><span>2025—26</span>
+              </div>
+              <h3>Txt Splitter<span class="project-arrow">↗</span></h3>
+              <p>
+                长文本按份数或大小拆分，尽量沿换行落刀。纯前端处理，不必把私人文件传出去。
+              </p>
+              <div class="project-actions">
+                <a href="./programs/txt-splitter.html"
+                  >项目详情 <span>↗</span></a
+                ><a
+                  href="https://maple2085.saop.cc/txt-splitter/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >打开工具 <span>↗</span></a
+                ><a
+                  href="https://github.com/Maple2085/txt-splitter"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub <span>↗</span></a
+                >
+              </div>
+            </div>
+            <span class="project-index mono">02</span>
+          </article>
+        </div>
+        <a class="all-link reveal" href="./programs.html"
+          ><span>进入作品档案</span><span class="all-link-arrow">↗</span></a
+        >
+        <div class="work-end mono">
+          <span>TWO TOOLS, MANY MORE IDEAS.</span><span>KEEP SCROLLING ↓</span>
+        </div>
+      </section>
+      <section
+        class="notes section-shell"
+        id="notes"
+        aria-labelledby="notes-title"
+      >
+        <div class="section-stamp mono reveal">
+          <span>03</span><span>FIELD NOTES</span><span>↘</span>
+        </div>
+        <div class="notes-head reveal">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-mark">✳</span> NOTES FROM THE PROCESS
+            </p>
+            <h2 class="section-title" id="notes-title">
+              折腾过，<span>就记下来。</span>
+            </h2>
+          </div>
+          <a class="notes-all" href="./posts.html">全部随笔 <span>↗</span></a>
+        </div>
+        <div class="notes-list" id="home-notes">
+          <a class="note-entry reveal" href="./posts/example.html"
+            ><span class="note-date mono">2026 / 05 / 01</span
+            ><span class="note-content"
+              ><span class="note-tag">教程 · 网站开发</span
+              ><span class="note-title"
+                >发帖完全指南：如何写出一篇完美的文章</span
+              ><span class="note-summary"
+                >从新建 HTML 文件到排版内容，把这套博客的写作方式记下来。</span
+              ></span
+            ><span class="note-arrow">↗</span></a
+          >
+          <a class="note-entry reveal" href="./posts/xiaomi-notes.html"
+            ><span class="note-date mono">2026 / 04 / 20</span
+            ><span class="note-content"
+              ><span class="note-tag">教程 · 小米</span
+              ><span class="note-title">小米笔记导出教程</span
+              ><span class="note-summary"
+                >用 miNotes 把云笔记整理成能带走、能搜索的本地归档。</span
+              ></span
+            ><span class="note-arrow">↗</span></a
+          >
+          <a class="note-entry reveal" href="./posts/txt-splitter.html"
+            ><span class="note-date mono">2026 / 03 / 15</span
+            ><span class="note-content"
+              ><span class="note-tag">工具 · 开源</span
+              ><span class="note-title">文本分割工具介绍</span
+              ><span class="note-summary"
+                >长文本分段、按换行对齐，以及在浏览器里完成本地处理。</span
+              ></span
+            ><span class="note-arrow">↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        class="about section-shell"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="section-stamp mono reveal">
+          <span>04</span><span>IN THE MAKING</span><span>↘</span>
+        </div>
+        <div class="about-grid">
+          <div class="about-head reveal">
+            <p class="eyebrow">
+              <span class="eyebrow-mark">✳</span> NO FINISH LINE HERE
+            </p>
+            <h2 id="about-title">
+              STILL<br /><span>LEARNING<span class="lime-dot">.</span></span>
+            </h2>
+            <div class="about-sticker">
+              <span>NO<br />RUSH.</span><i>↗</i>
+            </div>
+          </div>
+          <div class="about-body reveal">
+            <p class="about-lede">我是 Maple，<br />一个在升级中的人。</p>
+            <p>
+              现在还是高中生，也还在学编程。喜欢用 AI
+              帮忙思考，喜欢把生活里麻烦的小问题变成顺手的工具。写代码、试错、把踩过的坑记下来——这些加起来，就是我的日常。
+            </p>
+            <p class="about-note">
+              不装成熟，也不假装专业。<br /><span
+                >能做出来一点，就往前走一点。</span
+              >
+            </p>
+            <div class="skill-cloud">
+              <span>LEARNING BY DOING</span><span>FRONTEND</span
+              ><span>AI + CREATIVITY</span><span>OPEN SOURCE</span>
+            </div>
+          </div>
+        </div>
+        <div class="tape-wrap" aria-hidden="true">
+          <div class="tape">
+            <span>KEEP MAKING</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i
+            ><span>LEARN IN PUBLIC</span><i>✳</i><span>KEEP MAKING</span><i>✳</i
+            ><span>STAY CURIOUS</span><i>✳</i><span>LEARN IN PUBLIC</span
+            ><i>✳</i>
+          </div>
+        </div>
+      </section>
+      <section class="finale section-shell" id="hello">
+        <div class="finale-sun" aria-hidden="true"><span></span></div>
+        <p class="eyebrow reveal">
+          <span class="eyebrow-mark">✳</span> THAT’S THE WHOLE THING
+        </p>
+        <h2 class="finale-title reveal">
+          下一步，<br /><span>继续做点什么。</span>
+        </h2>
+        <div class="finale-bottom reveal">
+          <p>
+            如果你也喜欢开源、工具或者奇怪的新点子，<br />那我们应该有些话可以聊。
+          </p>
+          <a
+            href="https://github.com/Maple2085"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="finale-link"
+            >去 GitHub 打个招呼 <span>↗</span></a
+          >
+        </div>
+        <span class="finale-coordinate mono"
+          >END OF PAGE / BEGINNING OF SOMETHING</span
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="#top"
+          ><span class="brand-mark">M</span
+          ><span class="brand-name"
+            >MAPLE<span class="brand-registered">®</span></span
+          ></a
+        ><span class="footer-copy"
+          >© <span id="year">2026</span> MAPLE2085 · 还在路上</span
+        >
+        <div class="social-links">
+          <a
+            href="https://github.com/Maple2085"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            >GH</a
+          ><a
+            href="https://twitter.com/NLQFgzs"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Twitter / X"
+            >X</a
+          ><a
+            href="https://b23.tv/vhu1ny9"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bilibili"
+            >BI</a
+          >
+        </div>
+        <a class="back-top" href="#top">BACK TO TOP ↑</a>
       </div>
-    </section>
-
-    <div class="cards a a4">
-      <a href="posts.html" class="card" aria-label="帖子与文章">
-        <div class="card-icon"><i class="fa-regular fa-file-lines"></i></div>
-        <div class="card-label">Blog</div>
-        <div class="card-title">帖子 &amp;<br>文章</div>
-        <div class="card-desc">教程、记录、折腾笔记，各种瞎搞的输出都在这。</div>
-        <div class="card-cta">去看看 <i class="fa-solid fa-arrow-right"></i></div>
-      </a>
-
-      <a href="programs.html" class="card" aria-label="我的程序">
-        <div class="card-icon"><i class="fa-solid fa-code"></i></div>
-        <div class="card-label">Projects</div>
-        <div class="card-title">我的<br>程序</div>
-        <div class="card-desc">写过的工具和小玩意，开源为主，能用就行。</div>
-        <div class="card-cta">查看项目 <i class="fa-solid fa-arrow-right"></i></div>
-      </a>
-    </div>
-
-    <footer class="ft a a5">© 2026 Maple2085 · 技术小白 · AI指令工具人</footer>
-  </div>
-
-  <script>
-    // ── Cursor ──
-    const cur = document.getElementById('cur');
-    const curR = document.getElementById('cur-r');
-    let rx = 0, ry = 0, cx = 0, cy = 0;
-    document.addEventListener('mousemove', e => {
-      cx = e.clientX; cy = e.clientY;
-      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
-    });
-    (function loop() {
-      rx += (cx - rx) * .12; ry += (cy - ry) * .12;
-      curR.style.left = rx + 'px'; curR.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
-
-    // ── Card 3D tilt + shine + ripple ──
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        const cx = r.width / 2, cy = r.height / 2;
-        card.style.transform = `perspective(900px) rotateX(${((y - cy) / cy) * -7}deg) rotateY(${((x - cx) / cx) * 7}deg) translateY(-5px)`;
-        card.style.setProperty('--mx', (x / r.width * 100) + '%');
-        card.style.setProperty('--my', (y / r.height * 100) + '%');
-      });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-      card.addEventListener('click', e => {
-        const r = card.getBoundingClientRect();
-        const rip = document.createElement('span');
-        rip.className = 'rip';
-        const s = Math.max(r.width, r.height);
-        rip.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
-        card.appendChild(rip);
-        setTimeout(() => rip.remove(), 700);
-      });
-    });
-
-    // ── Background parallax ──
-    document.addEventListener('mousemove', e => {
-      const xp = (e.clientX / innerWidth - .5) * 28;
-      const yp = (e.clientY / innerHeight - .5) * 28;
-      document.querySelector('.o1').style.transform = `translate(${xp * .55}px,${yp * .55}px)`;
-      document.querySelector('.o2').style.transform = `translate(${-xp * .38}px,${-yp * .38}px)`;
-      document.querySelector('.o3').style.transform = `translate(${xp * .75}px,${yp * .75}px)`;
-    });
-
-    // ── Typewriter ──
-    const txt = '技术小白 · AI指令工具人';
-    const el = document.getElementById('typed');
-    let i = 0;
-    function type() {
-      if (i <= txt.length) { el.textContent = txt.slice(0, i++); setTimeout(type, i === 1 ? 700 : 65); }
-    }
-    setTimeout(type, 550);
-  </script>
-</body>
-
+    </footer>
+  </body>
 </html>

@@ -1,15 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <title>链接不存在 - Maple2085</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" /><title>404 · Maple2085</title>
   <script>
-    location.replace('legacy.html?from=' + encodeURIComponent(location.pathname.replace(/^\/+/, '') || '404'));
+    location.replace(
+      (location.protocol === "file:" ? "./" : "/") +
+        "legacy.html?from=" +
+        encodeURIComponent(location.pathname),
+    );
   </script>
-</head>
-<body>
-  <p>链接不存在，正在跳转到 <a href="legacy.html">提示页</a>。</p>
-  <noscript><meta http-equiv="refresh" content="0; url=legacy.html" /></noscript>
-</body>
+  <a href="/legacy.html">返回提示页</a>
 </html>

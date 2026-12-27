@@ -2,17 +2,56 @@
   {
     "id": "xiaominotes",
     "title": "Xiaomi Notes Exporter",
-    "tags": ["JavaScript", "爬虫", "前端工具"],
+    "tags": [
+      "JavaScript",
+      "爬虫",
+      "前端工具"
+    ],
     "date": "2025-10",
     "summary": "miNotes 是小米云笔记导出工具，支持控制台、Tampermonkey 和 Chromium 扩展，可生成自包含 HTML 或 Word .doc 归档。",
-    "cover": "covers/xiaominotes.jpg" 
+    "cover": "",
+    "links": [
+      [
+        "导出教程",
+        "posts/xiaomi-notes.html"
+      ],
+      [
+        "查看仓库教程",
+        "https://github.com/Maple2085/miNotes"
+      ],
+      [
+        "打开 Raw 源码",
+        "https://raw.githubusercontent.com/Maple2085/miNotes/main/xiaomi-notes-console.js"
+      ],
+      [
+        "观看 B站教程",
+        "https://www.bilibili.com/video/BV1hacMztEqy/"
+      ]
+    ]
   },
   {
     "id": "txt-splitter",
     "title": "Txt Splitter 文本分割器",
-    "tags": ["Vue", "实用工具"],
+    "tags": [
+      "Vue",
+      "实用工具"
+    ],
     "date": "2025-08",
-    "summary": "优雅的纯前端大文本切割工具，支持按大小、章节、正则表达式极速切分。",
-    "cover": ""
+    "summary": "按大小或份数切分长文本，自动寻找换行边界，文件留在浏览器里。",
+    "cover": "",
+    "links": [
+      [
+        "立即使用",
+        "https://maple2085.saop.cc/txt-splitter/"
+      ],
+      [
+        "备用入口",
+        "https://txt-splitter.vercel.app/"
+      ],
+      [
+        "GitHub",
+        "https://github.com/Maple2085/txt-splitter"
+      ]
+    ]
   }
 ]
